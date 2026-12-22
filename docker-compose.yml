@@ -1,0 +1,55 @@
+# 量化交易系统 - Docker 一键启动
+# 使用方法:
+#   1. 安装 Docker Desktop (windows) 或 docker (linux)
+#   2. 在项目根目录运行: docker-compose up
+#   3. 访问 http://localhost:7860 打开 Gradio 界面
+#   4. 或访问 http://localhost:5000 打开 Flask API
+#
+# 注意事项:
+#   - 数据目录挂载到容器内 /app/data，可直接修改本地文件
+#   - 容器内 Python 路径已包含项目根目录，直接 import 即可
+#   - Windows 用户首次运行需要启用 WSL2 后端
+
+version: "3.9"
+
+services:
+  quant-system:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quant-trading-system
+    restart: unless-stopped
+    ports:
+      - "7860:7860"   # Gradio 界面
+      - "5000:5000"   # Flask API
+      - "8888:8888"   # Jupyter Lab
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./quant_reports:/app/quant_reports
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    shm_size: "4gb"   # 解决 pandas/numpy 共享内存不足问题
+    networks:
+      - quant-net
+
+  # Jupyter Lab 用于研究分析
+  jupyter:
+    image: jupyter/scipy-notebook:latest
+    container_name: quant-jupyter
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/home/jovyan
+    environment:
+      - JUPYTER_TOKEN=quant2026
+      - JUPYTER_ALLOW_ROOT=1
+    networks:
+      - quant-net
+
+networks:
+  quant-net:
+    driver: bridge

@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets & local configs
+.env
+.env.local
+*.key
+*.pem
+config.local.json
+
+# Runtime state, logs & data caches
+*.db
+*.sqlite
+*.log
+logs/
+data/cache/
+trading_journal.json
+simulation_report.json
+quant_iteration_state.json
+quant_optimize_log.txt
+perf_test.txt
+pytest_*.txt
+test_summary.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
