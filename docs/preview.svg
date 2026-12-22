@@ -1,33 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
-  <rect x="0.5" y="0.5" width="1199" height="399" rx="18" fill="#0b1120" stroke="#334155" stroke-width="1"/>
-  <text x="48" y="54" font-size="22" font-weight="800" fill="#f1f5f9">A-Share Quantitative Pipeline · 真实市场约束与风控全链路</text>
-  <text x="48" y="80" font-size="14" fill="#94a3b8">研究 / 模拟盘默认开启 · 实盘接口强制人工确认 · 不构成投资建议</text>
-  <rect x="48" y="114" width="200" height="176" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-    <text x="68" y="148" font-family="'JetBrains Mono','Cascadia Code','Consolas','Courier New',monospace" font-size="13" font-weight="700" fill="#38bdf8">STEP 01</text>
-    <text x="68" y="182" font-size="18" font-weight="800" fill="#f1f5f9">AKShare 数据</text>
-    <text x="68" y="220" font-size="13.5" fill="#cbd5e1">实时 + 本地缓存</text>
-    <text x="68" y="244" font-size="13.5" fill="#cbd5e1">数据质量校验</text>
-  <rect x="274" y="114" width="200" height="176" rx="14" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
-    <text x="294" y="148" font-family="'JetBrains Mono','Cascadia Code','Consolas','Courier New',monospace" font-size="13" font-weight="700" fill="#818cf8">STEP 02</text>
-    <text x="294" y="182" font-size="18" font-weight="800" fill="#f1f5f9">多因子选股</text>
-    <text x="294" y="220" font-size="13.5" fill="#cbd5e1">趋势 / 量能</text>
-    <text x="294" y="244" font-size="13.5" fill="#cbd5e1">动量 / 波动</text>
-  <rect x="500" y="114" width="200" height="176" rx="14" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
-    <text x="520" y="148" font-family="'JetBrains Mono','Cascadia Code','Consolas','Courier New',monospace" font-size="13" font-weight="700" fill="#a78bfa">STEP 03</text>
-    <text x="520" y="182" font-size="18" font-weight="800" fill="#f1f5f9">并行/向量回测</text>
-    <text x="520" y="220" font-size="13.5" fill="#cbd5e1">Walk-Forward</text>
-    <text x="520" y="244" font-size="13.5" fill="#cbd5e1">防过拟合验证</text>
-  <rect x="726" y="114" width="200" height="176" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-    <text x="746" y="148" font-family="'JetBrains Mono','Cascadia Code','Consolas','Courier New',monospace" font-size="13" font-weight="700" fill="#f59e0b">STEP 04</text>
-    <text x="746" y="182" font-size="18" font-weight="800" fill="#f1f5f9">A股硬风控层</text>
-    <text x="746" y="220" font-size="13.5" fill="#cbd5e1">T+1 / 涨跌停</text>
-    <text x="746" y="244" font-size="13.5" fill="#cbd5e1">熔断 / 成本估算</text>
-  <rect x="952" y="114" width="200" height="176" rx="14" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
-    <text x="972" y="148" font-family="'JetBrains Mono','Cascadia Code','Consolas','Courier New',monospace" font-size="13" font-weight="700" fill="#34d399">STEP 05</text>
-    <text x="972" y="182" font-size="18" font-weight="800" fill="#f1f5f9">模拟盘 &amp; 通知</text>
-    <text x="972" y="220" font-size="13.5" fill="#cbd5e1">SKILL.md 入口</text>
-    <text x="972" y="244" font-size="13.5" fill="#cbd5e1">.env 多渠道告警</text>
-  <path d="M248 202 L274 202 M474 202 L500 202 M700 202 L726 202 M926 202 L952 202" stroke="#64748b" stroke-width="2.5"/>
-  <rect x="48" y="320" width="1104" height="48" rx="12" fill="#064e3b" fill-opacity="0.55" stroke="#34d399" stroke-width="1"/>
-  <text x="600" y="349" font-size="14" font-weight="700" fill="#a7f3d0" text-anchor="middle">✓  compileall OK   ·   Core Offline Suite: 54 passed in 15.33s   ·   Zero Plaintext Keys (.env.example)   ·   MIT License</text>
+  <rect x="0.5" y="0.5" width="1199" height="399" rx="16" fill="#faf9f5" stroke="#e2ddd3" stroke-width="1"/>
+  <text x="48" y="54" font-size="22" font-weight="800" fill="#1c1917">A-Share Quantitative Pipeline · 真实市场约束与风控全链路</text>
+  <text x="48" y="80" font-size="14" fill="#57534e">研究 / 模拟盘默认开启 · 实盘接口强制人工确认 · 不构成投资建议</text>
+  <rect x="48" y="114" width="200" height="176" rx="12" fill="#ffffff" stroke="#e2ddd3" stroke-width="1.2"/>
+    <rect x="48" y="114" width="200" height="4" rx="2" fill="#0369a1" opacity="0.85"/>
+    <text x="68" y="148" font-family="'JetBrains Mono','Cascadia Code','Consolas','Courier New',monospace" font-size="12.5" font-weight="700" fill="#0369a1">STEP 01</text>
+    <text x="68" y="182" font-size="18" font-weight="800" fill="#1c1917">AKShare 数据</text>
+    <text x="68" y="220" font-size="13.5" fill="#57534e">实时 + 本地缓存</text>
+    <text x="68" y="244" font-size="13.5" fill="#57534e">数据质量校验</text>
+  <rect x="274" y="114" width="200" height="176" rx="12" fill="#ffffff" stroke="#e2ddd3" stroke-width="1.2"/>
+    <rect x="274" y="114" width="200" height="4" rx="2" fill="#3730a3" opacity="0.85"/>
+    <text x="294" y="148" font-family="'JetBrains Mono','Cascadia Code','Consolas','Courier New',monospace" font-size="12.5" font-weight="700" fill="#3730a3">STEP 02</text>
+    <text x="294" y="182" font-size="18" font-weight="800" fill="#1c1917">多因子选股</text>
+    <text x="294" y="220" font-size="13.5" fill="#57534e">趋势 / 量能</text>
+    <text x="294" y="244" font-size="13.5" fill="#57534e">动量 / 波动</text>
+  <rect x="500" y="114" width="200" height="176" rx="12" fill="#ffffff" stroke="#e2ddd3" stroke-width="1.2"/>
+    <rect x="500" y="114" width="200" height="4" rx="2" fill="#6d28d9" opacity="0.85"/>
+    <text x="520" y="148" font-family="'JetBrains Mono','Cascadia Code','Consolas','Courier New',monospace" font-size="12.5" font-weight="700" fill="#6d28d9">STEP 03</text>
+    <text x="520" y="182" font-size="18" font-weight="800" fill="#1c1917">并行/向量回测</text>
+    <text x="520" y="220" font-size="13.5" fill="#57534e">Walk-Forward</text>
+    <text x="520" y="244" font-size="13.5" fill="#57534e">防过拟合验证</text>
+  <rect x="726" y="114" width="200" height="176" rx="12" fill="#ffffff" stroke="#e2ddd3" stroke-width="1.2"/>
+    <rect x="726" y="114" width="200" height="4" rx="2" fill="#b45309" opacity="0.85"/>
+    <text x="746" y="148" font-family="'JetBrains Mono','Cascadia Code','Consolas','Courier New',monospace" font-size="12.5" font-weight="700" fill="#b45309">STEP 04</text>
+    <text x="746" y="182" font-size="18" font-weight="800" fill="#1c1917">A股硬风控层</text>
+    <text x="746" y="220" font-size="13.5" fill="#57534e">T+1 / 涨跌停</text>
+    <text x="746" y="244" font-size="13.5" fill="#57534e">熔断 / 成本估算</text>
+  <rect x="952" y="114" width="200" height="176" rx="12" fill="#ffffff" stroke="#e2ddd3" stroke-width="1.2"/>
+    <rect x="952" y="114" width="200" height="4" rx="2" fill="#15803d" opacity="0.85"/>
+    <text x="972" y="148" font-family="'JetBrains Mono','Cascadia Code','Consolas','Courier New',monospace" font-size="12.5" font-weight="700" fill="#15803d">STEP 05</text>
+    <text x="972" y="182" font-size="18" font-weight="800" fill="#1c1917">模拟盘 &amp; 通知</text>
+    <text x="972" y="220" font-size="13.5" fill="#57534e">SKILL.md 入口</text>
+    <text x="972" y="244" font-size="13.5" fill="#57534e">.env 多渠道告警</text>
+  <path d="M248 202 L274 202 M474 202 L500 202 M700 202 L726 202 M926 202 L952 202" stroke="#a8a29e" stroke-width="2"/>
+  <rect x="48" y="320" width="1104" height="48" rx="10" fill="#ecfdf5" stroke="#86efac" stroke-width="1"/>
+  <text x="600" y="349" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">✓  compileall OK   ·   Core Offline Suite: 54 passed in 15.33s   ·   Zero Plaintext Keys (.env.example)   ·   MIT License</text>
 </svg>
