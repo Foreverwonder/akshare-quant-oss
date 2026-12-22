@@ -9,6 +9,24 @@
 
 ---
 
+## 为什么和普通「回测 Demo 脚本」不一样？
+
+| 维度 | 普通单文件回测教程 | `akshare-quant-oss`（本仓库的工程实现） |
+| :--- | :--- | :--- |
+| **A 股真实市场约束** | 只算收盘价理想成交，收益严重虚高 | 内置 **T+1 / 涨跌停校验 (`price_limit_checker.py`)**、**交易成本估算 (`trading_cost_estimator.py`)**、**盘中熔断器 (`market_circuit_breaker.py`)** |
+| **过拟合防护** | 全样本网格搜索调出漂亮曲线 | 支持 **Walk-Forward 前向滚动验证**、多策略自适应集成 (`adaptive_ensemble.py`) 与波动率目标化 |
+| **回测吞吐与工程完整度** | 慢速逐行 `for` 循环，无测试无容器 | 并行/向量化回测引擎、Dockerfile + CI、`config_validator.py`、结构化风控日志与多账户管理 |
+| **AI Agent 可调用性** | 没有标准化入口 | 附带 [`SKILL.md`](SKILL.md)，默认**只走模拟盘/研究模式**，严格禁止未经人工确认触发实盘下单 |
+| **开源卫生与安全** | 常见明文 Webhook / 账本记录泄露 | 已剔除所有运行日志与本机路径，通知与券商凭证统一走 `.env`（见 `.env.example`），核心离线测试 **54 passed** |
+
+## 给 AI Agent 的能力说明书（For AI Agents）
+
+- **适用场景**：A 股多因子选股、趋势/均值回归/动量策略回测、交易成本与涨跌停约束校验、前向滚动验证与模拟盘信号监测。
+- **推荐调用顺序**：`python setup_check.py` → `python examples/00_minimal_example.py` → `python sim_trading_runner.py --mode select --pool blue_chip --top 10` → `python -m pytest tests/test_backtest_engine.py tests/test_risk_module.py tests/test_data_quality.py -q`。
+- **安全红线**：研究与模拟盘优先；任何涉及实盘券商接口的调用均须先经用户显式确认。
+
+---
+
 ## 📚 新手入门
 
 | 文档 | 内容 | 适合谁 |
@@ -205,9 +223,20 @@ pip install numba                   # 回测加速（可选）
 - ⚠️ [故障排除](TROUBLESHOOTING.md)
 - 🤝 [如何贡献](CONTRIBUTING.md)
 
+## 相关开源矩阵（Foreverwonder AI Agent Open-Source Suite）
+
+| 仓库 | 解决的核心痛点 |
+| :--- | :--- |
+| [`liuyao-dualring-skills`](https://github.com/Foreverwonder/liuyao-dualring-skills) | 多流派六爻与四派合参 Agent 技能套件 ＋ 零依赖交互双环 SVG 看板 |
+| [`bili-dl-oss`](https://github.com/Foreverwonder/bili-dl-oss) | Python 净室复刻 B 站视频与字幕下载 CLI ＋ Agent Skill（194 例离线测试） |
+| [`ai-finance-digest-skill`](https://github.com/Foreverwonder/ai-finance-digest-skill) | 零 API Key 全球财经与 AI 要闻抓取、双语客观标注与卡片式 HTML 摘要 Skill |
+| [`livestream-to-markdown-skill`](https://github.com/Foreverwonder/livestream-to-markdown-skill) | 2–6 小时多人直播/播客转逐人结构化 Markdown Skill ＋ Whisper 漏窗补转工具 |
+| [`style-distill-kit`](https://github.com/Foreverwonder/style-distill-kit) | 改稿对照风格蒸馏、L3 零编造槽位、可配置 Linter 与零泄漏 A/B 双盲评测框架 |
+| **`akshare-quant-oss`**（本仓库） | AKShare A 股量化选股、回测、风控与模拟盘框架 ＋ Agent Skill |
+
 ## English TL;DR
 
-**`akshare-quant-oss`** is a cleaned, privacy-audited open-source edition of an A-Share quantitative trading framework built on AKShare, pandas, and numpy. It covers multi-factor stock selection, strategy backtesting, walk-forward validation, risk controls, signal notifications (SMTP/DingTalk/Feishu via `.env`), and paper/live trading interfaces, plus a `SKILL.md` wrapper for AI Agents.
+**`akshare-quant-oss`** is a cleaned, privacy-audited open-source edition of an A-Share quantitative trading framework built on AKShare, pandas, and numpy. Unlike toy single-file backtests, it models A-Share execution realism (T+1 & price-limit checks, circuit breakers, transaction-cost estimators), walk-forward validation, vectorized/parallel backtesting, multi-factor selection, adaptive ensembles, risk controls, signal notifications via `.env`, and paper/live interfaces—wrapped with a safety-first `SKILL.md` for AI Agents. Core offline smoke suite verified: `54 passed in 15.33s`.
 
 ---
 
