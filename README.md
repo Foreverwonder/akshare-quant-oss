@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.svg" width="100%" alt="akshare-quant-oss banner"/>
+</p>
+
 # akshare-quant-oss（开源版 / Open-Source Edition）
 
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue?style=flat-square&logo=python)](https://www.python.org)
@@ -6,6 +10,10 @@
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-green?style=flat-square)](./SKILL.md)
 
 > 基于 AKShare 的 A 股量化交易系统**开源版（Open-Source Edition）** — 选股 · 回测 · 因子挖掘 · 信号监测 · 模拟盘/实盘对接 · AI Agent Skill（已清理内部日志与本机路径，含 `.env.example`）
+
+<p align="center">
+  <img src="docs/preview.svg" width="100%" alt="akshare-quant-oss architecture preview"/>
+</p>
 
 ---
 
